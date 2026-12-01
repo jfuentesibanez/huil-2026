@@ -229,7 +229,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 
 <!-- ============ PORTADA ============ -->
 <section class="slide cover" data-chapter="Portada"><img class="logo-huil" src="img/logo.png" alt="Hospital Universitario Infanta Leonor · SaludMadrid" onerror="this.remove()"><div class="inner">
-  <div class="kicker">Hospital Universitario Infanta Leonor · Taller de IA · dos jornadas · noviembre 2026</div>
+  <div class="kicker">Hospital Universitario Infanta Leonor · Taller de IA · dos jornadas · noviembre y diciembre 2026</div>
   <div class="gigante">IA en el hospital:<br><strong>manos a la <span class="crt-accent" data-text="obra" aria-hidden="true">obra</span>.</strong></div>
   <div class="presenter"><b>Javier Fuentes</b><span>Taller práctico · N Company</span></div>
 </div></section>
@@ -416,6 +416,61 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
   <div class="sub">Brillante y poco fiable, en el mismo minuto. Por eso se contrasta entre herramientas y se verifica cada cita.</div>
 </div></section>
 
+<!-- ============ SESIÓN 2 · ANTES DE SEGUIR ============ -->
+<section class="slide steps" data-chapter="Sesión 2 · Repaso"><div class="inner">
+  <div class="kicker">Lo que ya sabemos</div>
+  <ul class="lista">
+    <li class="step"><span class="n">LAS 6 P</span>Petición, persona, premisas, pasos, pautas y plantilla.</li>
+    <li class="step"><span class="n">5 PASOS</span>De la pregunta al borrador.</li>
+    <li class="step"><span class="n">FUENTES</span>Cada cifra, a su fuente. Con página.</li>
+    <li class="step"><span class="n">FIRMA</span>El modelo no firma. <strong>Tú sí.</strong></li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-chapter="Sesión 2 · Qué es un modelo"><div class="inner">
+  <div class="kicker">Qué es un modelo de lenguaje</div>
+  <ul class="lista">
+    <li class="step"><span class="n">PREDICE</span>Escribe la palabra más probable. <strong>No consulta una base de datos.</strong></li>
+    <li class="step"><span class="n">SE EQUIVOCA</span>Y lo hace con total seguridad.</li>
+    <li class="step"><span class="n">NO SABE LA FECHA</span>Aprendió hasta un día concreto.</li>
+    <li class="step"><span class="n">INTERNET</span>Solo busca si tiene la búsqueda activada.</li>
+  </ul>
+</div></section>
+
+<section class="slide demo steps" data-mark="1"><div class="inner">
+  <div class="num">Antes de seguir · Comprobar<span class="t">PRUEBA</span></div>
+  <div class="statement">Pídele referencias.<br><strong>Comprueba si existen.</strong></div>
+  <div class="tools"><span>ChatGPT</span><span>Copilot</span><span>Gemini</span><span>Claude</span></div>
+  <div class="prompt step"><button class="copy" type="button">COPIAR</button>Dame cinco artículos con su DOI sobre prevención del delirium por enfermería, publicados en revistas españolas.</div>
+  <div class="watch step"><b>FÍJATE</b>Pega cada DOI en doi.org. ¿Cuántos existen? ¿Cuántos dicen lo que te ha contado?</div>
+</div></section>
+
+<section class="slide steps" data-chapter="Sesión 2 · Qué puedo usar"><div class="inner">
+  <div class="kicker">Qué puedo usar en el hospital</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">COPILOT</span>Con la cuenta del hospital.<span class="meta">Escudo verde: lo que escribes no sale de la organización</span></li>
+    <li class="step"><span class="n">CUENTA PERSONAL</span>ChatGPT, Gemini, Claude, NotebookLM.<span class="meta">Nunca datos de pacientes · documentos públicos o anonimizados</span></li>
+    <li class="step"><span class="n">PRIVACIDAD</span>Desactiva que usen tus chats para entrenar.<span class="meta">Ajustes → Controles de datos · y usa el chat temporal</span></li>
+    <li class="step"><span class="n">EN LOCAL</span>Lo que no puede salir de tu ordenador.<span class="meta">LM Studio · lo vemos al final</span></li>
+  </ul>
+</div></section>
+
+<section class="slide demo steps" data-mark="2"><div class="inner">
+  <div class="num">Antes de seguir · Conversar<span class="t">MÉTODO</span></div>
+  <div class="statement">No preguntes una vez.<br><strong>Conversa.</strong></div>
+  <div class="tools"><span>Que te pregunte</span><span>Repregunta</span><span>Pide sus dudas</span></div>
+  <div class="prompt step"><button class="copy" type="button">COPIAR</button>Quiero preparar una sesión de 20 minutos para enfermería sobre prevención del delirium. Antes de proponer nada, hazme las preguntas que necesites, de una en una.</div>
+  <div class="watch step"><b>DESPUÉS</b>«¿De qué parte no estás seguro?» · «Hazlo más corto» · «Ahora para pacientes».</div>
+</div></section>
+
+<section class="slide demo steps" data-mark="3" data-chapter="Sesión 2 · En el móvil"><div class="inner">
+  <div class="num">Antes de seguir · En el móvil<span class="t">APP</span></div>
+  <div class="statement">Una foto y tu voz.<br><strong>La IA en el bolsillo.</strong></div>
+  <div class="tools"><span>Copilot</span><span>ChatGPT</span><span>Gemini</span></div>
+  <div class="prompt step"><button class="copy" type="button">COPIAR</button>[Haz una foto a un prospecto] Explícamelo como si tuviera 80 años: para qué sirve, cómo se toma y cuándo hay que llamar al médico. Frases cortas.</div>
+  <div class="watch step"><b>PRUEBA</b>Dicta en vez de escribir. Y usa el modo voz para ensayar una conversación difícil con un familiar.</div>
+</div></section>
+
 <!-- ============ PARTE II · NOTEBOOKLM ============ -->
 <section class="slide chapter" data-mark="II" data-chapter="J1 · Parte II · NotebookLM"><div class="inner">
   <div class="kicker">Jornada 1 · Parte II · NotebookLM</div>
@@ -451,7 +506,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 
 <section class="slide demo steps" data-mark="1"><div class="inner">
   <div class="num">Parte II · Montar el cuaderno<span class="t">NOTEBOOKLM</span></div>
-  <div class="statement">Mete los artículos de esta mañana<br><strong>y pregunta solo a ellos.</strong></div>
+  <div class="statement">Mete los artículos del primer día<br><strong>y pregunta solo a ellos.</strong></div>
   <div class="tools"><span>notebooklm.google.com</span><span>PDF de Zotero</span><span>Descubrir fuentes</span></div>
   <div class="prompt step"><button class="copy" type="button">COPIAR</button>Usa solo las fuentes cargadas. ¿Qué componentes de los programas de prevención del delirium han demostrado beneficio y cuáles no? Para cada estudio, dame el resultado principal y cita el fragmento exacto. Si las fuentes no permiten responder algo, dilo.</div>
   <div class="watch step"><b>FÍJATE</b>Pincha en tres citas. ¿Te llevan al párrafo que dice lo que afirma?</div>
@@ -572,8 +627,8 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 </div></section>
 
 <section class="slide impact"><div class="inner">
-  <div class="kicker" style="justify-content:center">Para mañana</div>
-  <div class="statement">Trae una tarea que te robe tiempo cada semana.<br><strong>Mañana la hacemos con IA.</strong></div>
+  <div class="kicker" style="justify-content:center">Ahora</div>
+  <div class="statement">Piensa en una tarea que te robe tiempo cada semana.<br><strong>Hoy la hacemos con IA.</strong></div>
 </div></section>
 
 <!-- ======================================================= -->
@@ -588,6 +643,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 <section class="slide steps"><div class="inner">
   <div class="kicker">Jornada 2 · el plan</div>
   <ul class="lista compact">
+    <li class="step"><span class="n">PARTES II–III</span>NotebookLM y programar con Claude.</li>
     <li class="step"><span class="n">PARTE IV</span>Copilot: la herramienta que ya tenéis.</li>
     <li class="step"><span class="n">PARTE V</span>IA dentro de Excel: una fórmula que piensa.</li>
     <li class="step"><span class="n">PARTE VI</span>Presentaciones e infografías.<span class="meta">Gamma · Napkin · Copilot en PowerPoint · Claude</span></li>
@@ -601,7 +657,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 <section class="slide chapter" data-mark="IV" data-chapter="J2 · Parte IV · Copilot"><div class="inner">
   <div class="kicker">Jornada 2 · Parte IV · Microsoft Copilot</div>
   <div class="gigante">La IA que<br><strong>ya tenéis.</strong></div>
-  <div class="sub">Dentro de vuestra cuenta del hospital, con protección de datos de empresa. Lo que vimos ayer, sin salir de Microsoft.</div>
+  <div class="sub">Dentro de vuestra cuenta del hospital, con protección de datos de empresa. Lo que vimos el primer día, sin salir de Microsoft.</div>
 </div></section>
 
 <section class="slide steps"><div class="inner">
@@ -641,10 +697,10 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 
 <section class="slide demo steps" data-mark="4"><div class="inner">
   <div class="num">Parte IV · Researcher y Analyst<span class="t">COPILOT</span></div>
-  <div class="statement">El Deep Research de ayer,<br><strong>en Copilot.</strong></div>
+  <div class="statement">El Deep Research del primer día,<br><strong>en Copilot.</strong></div>
   <div class="tools"><span>Copilot · Researcher</span><span>Copilot · Analyst</span></div>
   <div class="prompt step"><button class="copy" type="button">COPIAR</button>Researcher: prepara un informe sobre prevención del delirium en mayores hospitalizados. Combina la evidencia publicada con lo que tengamos en correos y documentos del servicio sobre el tema. Separa claramente lo que viene de fuera de lo que viene de dentro.</div>
-  <div class="watch step"><b>FÍJATE</b>Compáralo con el informe de ayer de ChatGPT o Gemini. ¿Cita lo mismo? ¿Cuál es más prudente?</div>
+  <div class="watch step"><b>FÍJATE</b>Compáralo con el informe de ChatGPT o Gemini del primer día. ¿Cita lo mismo? ¿Cuál es más prudente?</div>
 </div></section>
 
 <!-- ============ PARTE V · EXCEL ============ -->
@@ -700,7 +756,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 
 <section class="slide demo steps" data-mark="1"><div class="inner">
   <div class="num">Parte VI · Gamma<span class="t">PRESENTACIÓN</span></div>
-  <div class="statement">Del borrador de ayer<br><strong>a la sesión del servicio.</strong></div>
+  <div class="statement">Del borrador del primer día<br><strong>a la sesión del servicio.</strong></div>
   <div class="tools"><span>gamma.app</span><span>Importar documento</span><span>Exportar a PowerPoint</span></div>
   <div class="prompt step"><button class="copy" type="button">COPIAR</button>Convierte este borrador en una presentación de 8 diapositivas para la sesión clínica del servicio: una idea por diapositiva, una figura o tabla en cada una, mensajes que no exageren el dato y notas del orador. Estilo sobrio, fondo claro.</div>
   <div class="watch step"><b>FÍJATE</b>¿Promete más de lo que dice el dato? Las herramientas de diseño tienden al titular. Cambia el tema con un clic y compara.</div>
@@ -898,7 +954,7 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
   <div class="sub">Javier Fuentes · N Company</div>
 </div></section>
 
-<div id="barra"></div><div id="pag"></div><div class="pie">HUIL · Taller de IA · noviembre 2026</div><div class="blackout"></div>
+<div id="barra"></div><div id="pag"></div><div class="pie">HUIL · Taller de IA · 2026</div><div class="blackout"></div>
 
 <script src="cinematics.js"></script>
 <script>
