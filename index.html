@@ -212,6 +212,34 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 </style>
 <link rel="stylesheet" href="cinematics.css">
 <style>
+/* Viaje en el tiempo (del deck de CDP Roma) */
+.slide.viaje { padding:0; background:#000; }
+.vj-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.vj-hud { position:absolute; top:6vh; left:50%; transform:translateX(-50%); text-align:center; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.viaje.zoomed .vj-hud, .viaje.zoomed .vj-minimap { opacity:0; }
+.vj-year { font-weight:600; font-size:clamp(3.2rem,7.5vw,6.5rem); color:#F6F7F8; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; transition:filter .3s ease; white-space:nowrap; }
+.vj-year.traveling { filter:blur(1.5px); }
+.vj-year.pop { animation:vjPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes vjPop { 0% { transform:scale(.96); } 100% { transform:scale(1); } }
+.vj-underline { width:120px; height:3px; border-radius:2px; background:#ff5f6d; margin:14px auto 0; transition:width .5s ease; }
+.vj-hud.traveling .vj-underline { width:320px; }
+.vj-minimap { position:absolute; bottom:9vh; left:50%; transform:translateX(-50%); width:min(70vw,980px); height:60px; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.vj-track { position:absolute; top:24px; left:0; width:100%; height:2px; background:rgba(248,248,246,.18); }
+.vj-tick { position:absolute; top:17px; width:2px; height:16px; background:rgba(248,248,246,.4); transform:translateX(-50%); opacity:0; transition:opacity .8s ease; }
+.vj-lbl { position:absolute; top:40px; transform:translateX(-50%); font:500 11px var(--mono); letter-spacing:.08em; color:#8a8a93; white-space:nowrap; opacity:0; transition:opacity .8s ease; }
+.vj-tick.visited, .vj-lbl.visited { opacity:1; }
+.vj-lbl.current { color:#F6F7F8; font-weight:700; }
+.vj-cursor { position:absolute; top:25px; width:14px; height:14px; border-radius:50%; background:#ff5f6d; transform:translate(-50%,-50%); box-shadow:0 0 0 5px rgba(255,95,109,.18),0 0 18px rgba(255,95,109,.6); }
+.vj-flash { position:absolute; inset:0; z-index:4; pointer-events:none; background:#fff; opacity:0; }
+.vj-flash.active { animation:vjFlash .35s ease-out; }
+@keyframes vjFlash { 0% { opacity:.45; } 100% { opacity:0; } }
+.travel-fallback { display:none; position:absolute; inset:0; background:linear-gradient(0deg,#000b,#0005),url('img/viaje-2026.jpg') center/cover; align-items:center; justify-content:center; font-size:clamp(60px,14vw,180px); color:#fff; font-weight:600; }
+.viaje.fallback .travel-fallback { display:flex; }
+.viaje.fallback .vj-canvas,.viaje.fallback .vj-hud,.viaje.fallback .vj-minimap { display:none; }
+.viaje .credit { position:absolute; right:2vw; bottom:4vh; font-family:var(--mono); font-size:10px; color:rgba(247,244,238,.55); letter-spacing:.04em; z-index:3; transition:opacity .5s ease; }
+.viaje.zoomed .credit { opacity:0; }
+</style>
+<style>
 /* HUIL logo on cover */
 .logo-huil { position:absolute; left:8vw; top:6vh; height:clamp(80px,13vh,130px); width:auto; z-index:3; }
 /* HUIL tint for cinematic scenes */
@@ -575,6 +603,16 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
   <div class="kicker" style="justify-content:center">Ahora</div>
   <div class="statement">Piensa en una tarea que te robe tiempo cada semana.<br><strong>Hoy la hacemos con IA.</strong></div>
 </div></section>
+
+<!-- ============ SESIÓN 2 · VIAJE EN EL TIEMPO ============ -->
+<section class="slide viaje" data-chapter="Sesión 2 · Un viaje en el tiempo">
+  <canvas class="vj-canvas" aria-label="Un viaje en el tiempo, desde 2026"></canvas>
+  <div class="vj-hud"><div class="vj-year">2026</div><div class="vj-underline"></div></div>
+  <div class="vj-minimap"><div class="vj-track"></div><div class="vj-cursor"></div></div>
+  <div class="vj-flash"></div>
+  <div class="travel-fallback">2026</div>
+  <div class="credit">Tokio · cruce de Shibuya, noviembre de 2025 · Joli Rumi, CC BY-SA 4.0</div>
+</section>
 
 <!-- ============ SESIÓN 2 · ANTES DE SEGUIR ============ -->
 <section class="slide steps" data-chapter="Sesión 2 · Repaso"><div class="inner">
@@ -1023,6 +1061,8 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
 
 <div id="barra"></div><div id="pag"></div><div class="pie">HUIL · Taller de IA · 2026</div><div class="blackout"></div>
 
+<script src="three.min.js"></script>
+<script src="viaje.js"></script>
 <script src="cinematics.js"></script>
 <script>
 (() => {
@@ -1031,16 +1071,27 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
   let i = 0;
   const barra = document.getElementById('barra'), pag = document.getElementById('pag');
   const stepsOf = s => [...s.querySelectorAll('.step')];
+  // Viaje en el tiempo: 3D con WebGL, foto fija si no
+  const travelSlide = slides.find(x => x.classList.contains('viaje'));
+  let viaje = null, travelFailed = false;
+  function enterTravel() {
+    if (travelFailed || !window.THREE || !window.initViaje) { travelSlide.classList.add('fallback'); return; }
+    try { if (!viaje) viaje = window.initViaje(travelSlide); travelSlide.classList.remove('fallback'); viaje.enter(); }
+    catch (err) { travelFailed = true; travelSlide.classList.add('fallback'); console.warn('Viaje no disponible', err); }
+  }
+  const travelHandle = dir => slides[i] === travelSlide && viaje && !travelFailed && viaje.handle(dir);
   function show(n, revealAll) {
     n = Math.max(0, Math.min(slides.length - 1, n));
     const previous = slides[i].classList.contains('on') ? slides[i] : null;
     window.rocheCinematics.leave(slides[i]);
+    if (viaje && slides[i] === travelSlide) viaje.leave();
     slides[i].classList.remove('on');
     i = n; const s = slides[i];
     stepsOf(s).forEach(st => st.classList.toggle('on', !!revealAll));
     s.querySelectorAll('[data-zoom]').forEach(g => { g.dataset.z = revealAll ? g.children.length : -1; zoomApply(g); });
     s.classList.add('on');
     window.rocheCinematics.enter(s, { previous, revealAll:!!revealAll });
+    if (s === travelSlide) enterTravel();
     document.querySelectorAll('.film video').forEach(v => { if (!s.contains(v)) { v.pause(); v.closest('.film').classList.remove('playing'); } });
     const film = s.querySelector('.film video, video');
     if (film && s.classList.contains('film')) { film.currentTime = 0; film.play().then(() => s.classList.add('playing')).catch(() => {}); }
@@ -1074,12 +1125,14 @@ dialog.nav p { margin-top:18px; font:13px var(--mono); color:#9aa; line-height:1
   addEventListener('resize', () => { const g = slides[i].querySelector('[data-zoom]'); if (g) zoomApply(g); });
   function next() {
     if (window.rocheCinematics.next(slides[i])) return;
+    if (travelHandle(1)) return;
     if (zoomStep(1)) return;
     const hidden = stepsOf(slides[i]).find(st => !st.classList.contains('on'));
     if (hidden) hidden.classList.add('on'); else if (i < slides.length - 1) show(i + 1);
   }
   function prev() {
     if (window.rocheCinematics.prev(slides[i])) return;
+    if (travelHandle(-1)) return;
     if (zoomStep(-1)) return;
     const shown = stepsOf(slides[i]).filter(st => st.classList.contains('on'));
     if (shown.length) shown.at(-1).classList.remove('on'); else if (i > 0) show(i - 1, true);
